@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --color-bg: #FFFFFF;
+  --color-surface: #FDFBF7;
+  --color-maroon: #8B1A2F;
+  --color-pink: #E8A0BF;
+  --color-text: #333333;
+  --color-text-muted: #777777;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #ffffff; /* Light sand outer background */
+  color: var(--color-text);
+  font-family: 'Lato', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-pink);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-maroon);
+}
+/* App container */
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: var(--color-bg);
+  box-shadow: 0 0 40px rgba(0,0,0,0.05);
+}
+/* Petal animation */
+@keyframes petalDrift {
+  0% {
+    transform: translateY(-5vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  5% { opacity: 0.8; }
+  95% { opacity: 0.3; }
+  100% {
+    transform: translateY(105vh) translateX(60px) rotate(540deg);
+    opacity: 0;
+  }
+}
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  animation: petalDrift linear infinite;
+}
+/* Mandala/floral SVG glow */
+.floral-glow {
+  filter: drop-shadow(0 0 15px rgba(232, 160, 191, 0.4));
+}
